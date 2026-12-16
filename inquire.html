@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#FDFDFC">
   <meta name="description"
     content="Apply to work with Lucci Media. Tell us about your beauty brand and we'll reply within two business days.">
-  <title>Inquire — Lucci Media</title>
+  <title>Inquire â€” Lucci Media</title>
   <link rel="icon" type="image/png" href="assets/lucci-favicon.png">
   <link rel="preload" href="assets/fonts/montserrat-latin-300-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/montserrat-latin-italic-700-800.woff2" as="font" type="font/woff2" crossorigin>
@@ -43,7 +43,7 @@
   <div class="reading-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="announcement-bar" aria-label="Booking announcement">NOW BOOKING Q1 2027 <span>·</span> LIMITED CLIENT SPOTS</div>
+  <div class="announcement-bar" aria-label="Booking announcement">NOW BOOKING Q1 2027 <span>Â·</span> LIMITED CLIENT SPOTS</div>
 
   <!-- SITE HEADER WITH WORKING SHARED NAVIGATION -->
     <header class="site-header" id="top">
@@ -85,6 +85,7 @@
       <a href="the-work.html">THE WORK</a>
       <a href="our-studio.html">OUR STUDIO</a>
       <a href="shop.html">SHOP</a>
+      <a href="find-your-fit.html">FIND YOUR FIT</a>
       <a href="inquire.html">INQUIRE</a>
     </nav>
     <a class="header-cta" href="inquire.html">Apply to work with us <span aria-hidden="true"><svg class="cta-arrow-icon" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1.5 8.5L8.5 1.5M8.5 1.5H3.5M8.5 1.5V6.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
@@ -138,7 +139,8 @@
     <a href="the-work.html">THE WORK <span>04</span></a>
     <a href="our-studio.html">OUR STUDIO <span>05</span></a>
     <a href="shop.html">SHOP <span>06</span></a>
-    <a href="inquire.html">INQUIRE <span>07</span></a>
+    <a href="find-your-fit.html">FIND YOUR FIT <span>07</span></a>
+    <a href="inquire.html">INQUIRE <span>08</span></a>
     <a class="mobile-contact" href="inquire.html">Apply to work with us <span><svg class="cta-arrow-icon" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1.5 8.5L8.5 1.5M8.5 1.5H3.5M8.5 1.5V6.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   </nav>
 
@@ -170,7 +172,6 @@
     <!-- 2. INQUIRY FORM SECTION -->
     <section class="inquiry-form-section" aria-label="Inquiry Application Form">
       <div class="page-wrap inquiry-form-container">
-        <!-- Active Inquiry Form -->
         <form id="inquiry-form" class="inquiry-form" method="POST" action="submit-inquiry.php" novalidate>
 
           <!-- Field 1: Name -->
@@ -321,7 +322,7 @@
             aria-hidden="true"><svg class="cta-arrow-icon" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1.5 8.5L8.5 1.5M8.5 1.5H3.5M8.5 1.5V6.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>
       <div class="footer-meta-col footer-meta-center">
-        <span class="footer-est">EST. 2023 ── BOSTON</span>
+        <span class="footer-est">EST. 2023 â”€â”€ BOSTON</span>
         <span class="footer-script">Available Worldwide</span>
       </div>
       <div class="footer-meta-col footer-meta-right">
@@ -338,7 +339,7 @@
 
     <!-- 4. Minimal Bottom Legal & Navigation Bar -->
     <div class="footer-bottom-bar page-wrap">
-      <span class="footer-copy">© <span id="year">2026</span> LUCCI MEDIA</span>
+      <span class="footer-copy">Â© <span id="year">2026</span> LUCCI MEDIA</span>
       <div class="footer-nav-links">
         <a href="index.html">HOME</a>
         <a href="about.html">ABOUT</a>
@@ -346,9 +347,10 @@
         <a href="the-work.html">THE WORK</a>
         <a href="our-studio.html">STUDIO</a>
         <a href="shop.html">SHOP</a>
+      <a href="find-your-fit.html">FIND YOUR FIT</a>
         <a href="inquire.html" class="is-active">INQUIRE</a>
       </div>
-      <a class="footer-top-link" href="#top">BACK TO TOP <span aria-hidden="true">←</span></a>
+      <a class="footer-top-link" href="#top">BACK TO TOP <span aria-hidden="true">â†</span></a>
     </div>
   </footer>
 
@@ -381,12 +383,21 @@
         const brandInput = document.getElementById('brand_name');
         const emailInput = document.getElementById('email');
         const phoneInput = document.getElementById('phone');
+        const websiteInput = document.getElementById('website_handle');
+        const locationInput = document.getElementById('location');
+        const brandTypeChecked = form.querySelector('input[name="brand_type"]:checked');
+        const interestChecked = form.querySelectorAll('input[name="interest[]"]:checked');
+        const revenueInput = document.getElementById('monthly_revenue');
+        const budgetInput = document.getElementById('marketing_budget');
+        const startDateInput = document.getElementById('start_date');
+        const referralInput = document.getElementById('referral_source');
+        const visionInput = document.getElementById('success_vision');
         let isValid = true;
 
-        function markError(input, message) {
-          const group = input.closest('.inquiry-field-group') || input.parentElement;
+        function markError(el, message) {
+          const group = el.closest('.inquiry-field-group') || el.parentElement;
           group.classList.add('has-error');
-          input.setAttribute('aria-invalid', 'true');
+          el.setAttribute('aria-invalid', 'true');
           const error = document.createElement('span');
           error.className = 'field-error-msg';
           error.setAttribute('role', 'alert');
@@ -419,8 +430,44 @@
           markError(phoneInput, 'Please enter a valid phone number (including country code if international).');
         }
 
+        if (!websiteInput.value.trim()) {
+          markError(websiteInput, 'Please enter your website or Instagram handle.');
+        }
+
+        if (!locationInput.value.trim()) {
+          markError(locationInput, 'Please enter your location.');
+        }
+
+        if (!brandTypeChecked) {
+          markError(document.getElementById('group-brand-type'), 'Please select your brand type.');
+        }
+
+        if (interestChecked.length === 0) {
+          markError(document.getElementById('group-interest'), 'Please select at least one service.');
+        }
+
+        if (!revenueInput.value.trim()) {
+          markError(revenueInput, 'Please select your current monthly revenue.');
+        }
+
+        if (!budgetInput.value.trim()) {
+          markError(budgetInput, 'Please select your monthly marketing budget.');
+        }
+
+        if (!startDateInput.value.trim()) {
+          markError(startDateInput, 'Please enter your ideal start date.');
+        }
+
+        if (!referralInput.value.trim()) {
+          markError(referralInput, 'Please tell us how you heard about us.');
+        }
+
+        if (!visionInput.value.trim()) {
+          markError(visionInput, 'Please tell us what success looks like for your brand.');
+        }
+
         if (!isValid) {
-          const firstErr = form.querySelector('.has-error input');
+          const firstErr = form.querySelector('.has-error input, .has-error select, .has-error textarea');
           if (firstErr) firstErr.focus();
           return;
         }
@@ -430,42 +477,36 @@
         const originalText = submitBtn.innerHTML;
         submitBtn.innerHTML = 'SENDING...';
 
+        const existingSubmitErr = form.querySelector('.inquiry-submit-error');
+        if (existingSubmitErr) existingSubmitErr.remove();
+
         const formData = new FormData(form);
 
-        // Send via AJAX to submit-inquiry.php
+        // Send via AJAX to submit-inquiry.php and verify HoneyBook submission
         fetch('submit-inquiry.php', {
           method: 'POST',
           body: formData
         })
         .then(function (res) {
-          return res.json().catch(function () { return { success: true }; });
+          return res.json().then(function (data) {
+            return { ok: res.ok, data: data };
+          });
         })
-        .then(function (data) {
-          showConfirmation();
+        .then(function (result) {
+          if (result.ok && result.data && result.data.success === true) {
+            showConfirmation();
+          } else {
+            throw new Error((result.data && result.data.error) || 'Submission could not be verified. Please try again.');
+          }
         })
         .catch(function (err) {
-          // Graceful fallback (e.g. if run on static host without PHP active)
-          try {
-            const backupEntries = JSON.parse(localStorage.getItem('lucci_inquiries') || '[]');
-            const entry = {};
-            formData.forEach(function (value, key) {
-              const normalizedKey = key.endsWith('[]') ? key.slice(0, -2) : key;
-              if (key.endsWith('[]')) {
-                if (!Array.isArray(entry[normalizedKey])) {
-                  entry[normalizedKey] = [];
-                }
-                entry[normalizedKey].push(value);
-              } else {
-                entry[normalizedKey] = value;
-              }
-            });
-            entry.timestamp = new Date().toISOString();
-            backupEntries.push(entry);
-            localStorage.setItem('lucci_inquiries', JSON.stringify(backupEntries));
-          } catch (e) {
-            console.warn('LocalStorage backup:', e);
-          }
-          showConfirmation();
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalText;
+          const errMsg = document.createElement('p');
+          errMsg.className = 'field-error-msg inquiry-submit-error';
+          errMsg.setAttribute('role', 'alert');
+          errMsg.textContent = err.message || 'Unable to submit your inquiry right now. Please try again.';
+          submitBtn.parentElement.appendChild(errMsg);
         });
 
         function showConfirmation() {

@@ -16,13 +16,36 @@ if (empty($input)) {
     }
 }
 
-// Validate primary required fields
-$name  = trim($input['name'] ?? '');
-$brand = trim($input['brand_name'] ?? '');
-$email = trim($input['email'] ?? '');
-$phone = trim($input['phone'] ?? '');
+// Validate all required fields
+$name            = trim($input['name'] ?? '');
+$brand           = trim($input['brand_name'] ?? '');
+$email           = trim($input['email'] ?? '');
+$phone           = trim($input['phone'] ?? '');
+$websiteHandle   = trim($input['website_handle'] ?? '');
+$location        = trim($input['location'] ?? '');
+$brandType       = trim($input['brand_type'] ?? '');
+$monthlyRevenue  = trim($input['monthly_revenue'] ?? '');
+$marketingBudget = trim($input['marketing_budget'] ?? '');
+$startDate       = trim($input['start_date'] ?? '');
+$referralSource  = trim($input['referral_source'] ?? '');
+$successVision   = trim($input['success_vision'] ?? '');
 
-if (empty($name) || empty($brand) || empty($email) || empty($phone)) {
+$rawInterest = $input['interest'] ?? [];
+if (is_array($rawInterest)) {
+    $interest = array_values(array_filter(array_map('trim', $rawInterest), function ($val) {
+        return $val !== '';
+    }));
+} else {
+    $trimmedInterest = trim((string) $rawInterest);
+    $interest = $trimmedInterest !== '' ? [$trimmedInterest] : [];
+}
+
+if (
+    empty($name) || empty($brand) || empty($email) || empty($phone) ||
+    empty($websiteHandle) || empty($location) || empty($brandType) ||
+    empty($interest) || empty($monthlyRevenue) || empty($marketingBudget) ||
+    empty($startDate) || empty($referralSource) || empty($successVision)
+) {
     http_response_code(422);
     echo json_encode(['success' => false, 'error' => 'Please fill in all required fields.']);
     exit;
@@ -41,31 +64,21 @@ if (!preg_match('/^[+\d\s().-]+$/', $phone) || strlen($phoneDigits) < 7 || strle
     exit;
 }
 
-$rawInterest = $input['interest'] ?? [];
-if (is_array($rawInterest)) {
-    $interest = array_values(array_filter(array_map('trim', $rawInterest), function ($val) {
-        return $val !== '';
-    }));
-} else {
-    $trimmedInterest = trim((string) $rawInterest);
-    $interest = $trimmedInterest !== '' ? [$trimmedInterest] : [];
-}
-
 $logEntry = [
     'timestamp'        => date('c'),
     'name'             => $name,
     'brand_name'       => $brand,
     'email'            => $email,
     'phone'            => $phone,
-    'website_handle'   => trim($input['website_handle'] ?? ''),
-    'location'         => trim($input['location'] ?? ''),
-    'brand_type'       => trim($input['brand_type'] ?? ''),
+    'website_handle'   => $websiteHandle,
+    'location'         => $location,
+    'brand_type'       => $brandType,
     'interest'         => $interest,
-    'monthly_revenue'  => trim($input['monthly_revenue'] ?? ''),
-    'marketing_budget' => trim($input['marketing_budget'] ?? ''),
-    'start_date'       => trim($input['start_date'] ?? ''),
-    'success_vision'   => trim($input['success_vision'] ?? ''),
-    'referral_source'  => trim($input['referral_source'] ?? ''),
+    'monthly_revenue'  => $monthlyRevenue,
+    'marketing_budget' => $marketingBudget,
+    'start_date'       => $startDate,
+    'success_vision'   => $successVision,
+    'referral_source'  => $referralSource,
     'user_agent'       => $_SERVER['HTTP_USER_AGENT'] ?? 'unknown',
     'ip'               => $_SERVER['REMOTE_ADDR'] ?? 'unknown'
 ];
@@ -77,6 +90,58 @@ if (file_exists($logFile)) {
 }
 $existing[] = $logEntry;
 @file_put_contents($logFile, json_encode($existing, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+
+// Forward inquiry to HoneyBook public form endpoint
+$honeybookUrl = 'https://luccimedia.hbportal.co/public/6b087e0d85f8e1305a645622';
+$hbPayload = [
+    'name'             => $name,
+    'brand_name'       => $brand,
+    'email'            => $email,
+    'phone'            => $phone,
+    'website_handle'   => $websiteHandle,
+    'location'         => $location,
+    'brand_type'       => $brandType,
+    'interest'         => implode(', ', $interest),
+    'monthly_revenue'  => $monthlyRevenue,
+    'marketing_budget' => $marketingBudget,
+    'start_date'       => $startDate,
+    'referral_source'  => $referralSource,
+    'success_vision'   => $successVision,
+];
+
+if (!function_exists('curl_init')) {
+    http_response_code(500);
+    echo json_encode(['success' => false, 'error' => 'Server cURL extension is required for HoneyBook integration.']);
+    exit;
+}
+
+$ch = curl_init($honeybookUrl);
+curl_setopt_array($ch, [
+    CURLOPT_POST           => true,
+    CURLOPT_POSTFIELDS     => http_build_query($hbPayload),
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_FOLLOWLOCATION => true,
+    CURLOPT_TIMEOUT        => 15,
+    CURLOPT_HTTPHEADER     => [
+        'Content-Type: application/x-www-form-urlencoded',
+        'Accept: application/json, text/html'
+    ],
+]);
+$hbResponse = curl_exec($ch);
+$hbStatus   = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+$hbError    = curl_error($ch);
+curl_close($ch);
+
+if ($hbResponse === false || $hbStatus < 200 || $hbStatus >= 300) {
+    http_response_code(502);
+    echo json_encode([
+        'success' => false,
+        'error'   => 'Unable to verify HoneyBook submission. Please try again.',
+        'status'  => $hbStatus,
+        'detail'  => $hbError ?: null,
+    ]);
+    exit;
+}
 
 echo json_encode([
     'success' => true,
