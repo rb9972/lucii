@@ -170,16 +170,124 @@
     <!-- 2. INQUIRY FORM SECTION -->
     <section class="inquiry-form-section" aria-label="Inquiry Application Form">
       <div class="page-wrap inquiry-form-container">
-        <!-- HoneyBook Inquiry Form Embed -->
-        <div class="hb-embed-wrap" style="width:100%;max-width:860px;margin:0 auto;">
-          <iframe
-            src="https://luccimedia.hbportal.co/public/6b087e0d85f8e1305a645622"
-            title="Lucci Media Inquiry Form"
-            style="width:100%;min-height:1100px;border:0;display:block;background:transparent;"
-            loading="eager"
-            allow="clipboard-write"
-          ></iframe>
-        </div>
+        <!-- Active Inquiry Form -->
+        <form id="inquiry-form" class="inquiry-form" method="POST" action="submit-inquiry.php" novalidate>
+
+          <!-- Field 1: Name -->
+          <div class="inquiry-field-group" id="group-name">
+            <label for="name" class="inquiry-label">NAME *</label>
+            <input type="text" id="name" name="name" class="inquiry-input" placeholder="Your name" required>
+          </div>
+
+          <!-- Field 2: Brand Name -->
+          <div class="inquiry-field-group" id="group-brand-name">
+            <label for="brand_name" class="inquiry-label">BRAND NAME *</label>
+            <input type="text" id="brand_name" name="brand_name" class="inquiry-input" placeholder="Your business or brand name" required>
+          </div>
+
+          <!-- Field 3: Email -->
+          <div class="inquiry-field-group" id="group-email">
+            <label for="email" class="inquiry-label">EMAIL *</label>
+            <input type="email" id="email" name="email" class="inquiry-input" placeholder="you@yourbrand.com" required>
+          </div>
+
+          <!-- Field 4: Phone -->
+          <div class="inquiry-field-group" id="group-phone">
+            <label for="phone" class="inquiry-label">PHONE *</label>
+            <input type="tel" id="phone" name="phone" class="inquiry-input" placeholder="(555) 555-5555" inputmode="tel" required>
+          </div>
+
+          <!-- Field 5: Website or Instagram Handle -->
+          <div class="inquiry-field-group" id="group-website">
+            <label for="website_handle" class="inquiry-label">WEBSITE OR INSTAGRAM HANDLE *</label>
+            <input type="text" id="website_handle" name="website_handle" class="inquiry-input" placeholder="@yourbrand or yourbrand.com" required>
+          </div>
+
+          <!-- Field 6: Location -->
+          <div class="inquiry-field-group" id="group-location">
+            <label for="location" class="inquiry-label">LOCATION *</label>
+            <input type="text" id="location" name="location" class="inquiry-input" placeholder="City, State" required>
+          </div>
+
+          <!-- Field 7: Brand Type -->
+          <div class="inquiry-field-group inquiry-field-full" id="group-brand-type">
+            <span class="inquiry-label">WHAT TYPE OF BRAND ARE YOU? *</span>
+            <div class="inquiry-radio-grid">
+              <label class="inquiry-radio-label"><input type="radio" name="brand_type" value="Med spa or clinic" class="inquiry-radio" required> <span>Med spa or clinic</span></label>
+              <label class="inquiry-radio-label"><input type="radio" name="brand_type" value="Esthetician or skin studio" class="inquiry-radio"> <span>Esthetician or skin studio</span></label>
+              <label class="inquiry-radio-label"><input type="radio" name="brand_type" value="Salon" class="inquiry-radio"> <span>Salon</span></label>
+              <label class="inquiry-radio-label"><input type="radio" name="brand_type" value="Brow or lash artist" class="inquiry-radio"> <span>Brow or lash artist</span></label>
+              <label class="inquiry-radio-label"><input type="radio" name="brand_type" value="Wellness" class="inquiry-radio"> <span>Wellness</span></label>
+              <label class="inquiry-radio-label"><input type="radio" name="brand_type" value="Beauty or skincare product" class="inquiry-radio"> <span>Beauty or skincare product</span></label>
+              <label class="inquiry-radio-label"><input type="radio" name="brand_type" value="Lifestyle or apparel" class="inquiry-radio"> <span>Lifestyle or apparel</span></label>
+              <label class="inquiry-radio-label"><input type="radio" name="brand_type" value="Other" class="inquiry-radio"> <span>Other</span></label>
+            </div>
+          </div>
+
+          <!-- Field 8: What are you interested in? -->
+          <div class="inquiry-field-group inquiry-field-full" id="group-interest">
+            <span class="inquiry-label">WHAT ARE YOU INTERESTED IN? *</span>
+            <div class="inquiry-radio-grid">
+              <label class="inquiry-radio-label"><input type="checkbox" name="interest[]" value="Social media management" class="inquiry-radio"> <span>Social media management</span></label>
+              <label class="inquiry-radio-label"><input type="checkbox" name="interest[]" value="Content creation" class="inquiry-radio"> <span>Content creation</span></label>
+              <label class="inquiry-radio-label"><input type="checkbox" name="interest[]" value="Brand identity & design" class="inquiry-radio"> <span>Brand identity &amp; design</span></label>
+              <label class="inquiry-radio-label"><input type="checkbox" name="interest[]" value="Website design" class="inquiry-radio"> <span>Website design</span></label>
+              <label class="inquiry-radio-label"><input type="checkbox" name="interest[]" value="Local SEO & Google Business" class="inquiry-radio"> <span>Local SEO &amp; Google Business</span></label>
+              <label class="inquiry-radio-label"><input type="checkbox" name="interest[]" value="Campaign production" class="inquiry-radio"> <span>Campaign production</span></label>
+            </div>
+          </div>
+
+          <!-- Field 9: Monthly Revenue -->
+          <div class="inquiry-field-group" id="group-revenue">
+            <label for="monthly_revenue" class="inquiry-label">CURRENT MONTHLY REVENUE *</label>
+            <select id="monthly_revenue" name="monthly_revenue" class="inquiry-input" required>
+              <option value="">Select range</option>
+              <option value="Under $10k/mo">Under $10k/mo</option>
+              <option value="$10k - $25k/mo">$10k - $25k/mo</option>
+              <option value="$25k - $50k/mo">$25k - $50k/mo</option>
+              <option value="$50k - $100k/mo">$50k - $100k/mo</option>
+              <option value="$100k+/mo">$100k+/mo</option>
+            </select>
+          </div>
+
+          <!-- Field 10: Marketing Budget -->
+          <div class="inquiry-field-group" id="group-budget">
+            <label for="marketing_budget" class="inquiry-label">MONTHLY MARKETING BUDGET *</label>
+            <select id="marketing_budget" name="marketing_budget" class="inquiry-input" required>
+              <option value="">Select budget</option>
+              <option value="$1,500 - $3,000">$1,500 - $3,000</option>
+              <option value="$3,000 - $5,000">$3,000 - $5,000</option>
+              <option value="$5,000 - $10,000">$5,000 - $10,000</option>
+              <option value="$10,000+">$10,000+</option>
+            </select>
+          </div>
+
+          <!-- Field 11: Ideal Start Date -->
+          <div class="inquiry-field-group" id="group-start-date">
+            <label for="start_date" class="inquiry-label">IDEAL START DATE *</label>
+            <input type="text" id="start_date" name="start_date" class="inquiry-input" placeholder="e.g. Immediately, Next month" required>
+          </div>
+
+          <!-- Field 12: Referral Source -->
+          <div class="inquiry-field-group" id="group-referral">
+            <label for="referral_source" class="inquiry-label">HOW DID YOU HEAR ABOUT US? *</label>
+            <input type="text" id="referral_source" name="referral_source" class="inquiry-input" placeholder="Instagram, Google, Referral..." required>
+          </div>
+
+          <!-- Field 13: Success Vision -->
+          <div class="inquiry-field-group inquiry-field-full" id="group-vision">
+            <label for="success_vision" class="inquiry-label">WHAT DOES SUCCESS LOOK LIKE FOR YOUR BRAND? *</label>
+            <textarea id="success_vision" name="success_vision" class="inquiry-input inquiry-textarea" rows="4" placeholder="Tell us about your goals, timeline, and what you're looking to build." required></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="inquiry-submit-wrap inquiry-submit-col">
+            <button type="submit" id="inquiry-submit-btn" class="inquiry-submit-btn">
+              SEND INQUIRY <span aria-hidden="true">→</span>
+            </button>
+          </div>
+
+        </form>
 
         <!-- 6. Confirmation State (Seamlessly replaces form on valid submission) -->
         <div id="inquiry-confirmation" class="inquiry-confirmation" hidden>
