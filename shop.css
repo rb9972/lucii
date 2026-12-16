@@ -1,0 +1,629 @@
+/* ==========================================================================
+   LUCCI MEDIA — SHOP PAGE STYLES (shop.css)
+   Scoped strictly to .shop-page-main and .shop-* classes.
+   Uses approved brand palette (#231F20, #323232, #545A6D, #7A808B, #F1F1ED, #FDFDFC)
+   and brand fonts (ShapiroWideRegular, Lekton, Montserrat).
+   ========================================================================== */
+
+.shop-page-main {
+  background: #FDFDFC;
+  color: #231F20;
+  overflow-x: hidden;
+  padding-bottom: clamp(48px, 6vw, 84px);
+}
+
+.shop-page-main p,
+.shop-page-main li {
+  text-transform: none;
+}
+
+.shop-eyebrow {
+  font-family: var(--label);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7A808B;
+  margin: 0 0 16px 0;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   1. SHOP HERO HEADER
+   -------------------------------------------------------------------------- */
+.shop-hero-section {
+  padding-top: clamp(44px, 5.5vw, 76px);
+  padding-bottom: clamp(44px, 5.5vw, 72px);
+  background: #FDFDFC;
+  border-bottom: 1px solid rgba(35, 31, 32, 0.12);
+}
+
+.shop-hero-inner {
+  max-width: 820px;
+}
+
+.shop-hero-title {
+  font-family: 'ShapiroWideRegular', var(--sans);
+  font-size: clamp(28px, 3.6vw, 50px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #231F20;
+  margin: 0 0 20px 0;
+}
+
+.shop-hero-intro {
+  font-family: var(--sans);
+  font-size: clamp(14px, 1.15vw, 16px);
+  line-height: 1.65;
+  color: #545A6D;
+  max-width: 600px;
+  margin: 0 0 28px 0;
+}
+
+.shop-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.shop-btn-primary,
+.shop-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  font-family: var(--label);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.2s ease;
+}
+
+.shop-btn-primary {
+  background: #231F20;
+  color: #FFFFFF;
+  border: 1px solid #231F20;
+}
+
+.shop-btn-primary:hover {
+  background: #323232;
+  border-color: #323232;
+  transform: translateY(-1px);
+}
+
+.shop-btn-secondary {
+  background: #FDFDFC;
+  color: #231F20;
+  border: 1px solid #231F20;
+}
+
+.shop-btn-secondary:hover {
+  background: #F1F1ED;
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   SHARED SECTION HEADER
+   -------------------------------------------------------------------------- */
+.shop-section {
+  padding-block: clamp(52px, 6.5vw, 88px);
+  border-bottom: 1px solid rgba(35, 31, 32, 0.12);
+}
+
+.shop-section--stone {
+  background: #F1F1ED;
+}
+
+.shop-section-header {
+  max-width: 680px;
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.shop-section-title {
+  font-family: 'ShapiroWideRegular', var(--sans);
+  font-size: clamp(22px, 2.5vw, 36px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: #231F20;
+  margin: 0 0 14px 0;
+}
+
+.shop-section-intro {
+  font-family: var(--sans);
+  font-size: clamp(13.5px, 1.05vw, 15px);
+  line-height: 1.65;
+  color: #545A6D;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. DIGITAL GUIDES GRID (3-COLUMN)
+   -------------------------------------------------------------------------- */
+.shop-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 2.2vw, 28px);
+  align-items: stretch;
+}
+
+.shop-card {
+  display: flex;
+  flex-direction: column;
+  background: #FDFDFC;
+  border: 1px solid rgba(35, 31, 32, 0.16);
+  padding: clamp(22px, 2.4vw, 30px);
+}
+
+.shop-card--bundle {
+  background: #FDFDFC;
+  border-color: rgba(35, 31, 32, 0.16);
+}
+
+.shop-preview-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #F1F1ED;
+  border: 1px dashed rgba(35, 31, 32, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  margin-bottom: 22px;
+}
+
+.shop-card--bundle .shop-preview-placeholder {
+  background: #F1F1ED;
+}
+
+.shop-preview-tag {
+  font-family: var(--label);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7A808B;
+  margin-bottom: 6px;
+}
+
+.shop-preview-title {
+  font-family: 'ShapiroWideRegular', var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #231F20;
+}
+
+.shop-card-label {
+  font-family: var(--label);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7A808B;
+  margin: 0 0 10px 0;
+}
+
+.shop-card-title {
+  font-family: 'ShapiroWideRegular', var(--sans);
+  font-size: clamp(16px, 1.35vw, 20px);
+  font-weight: 500;
+  line-height: 1.22;
+  text-transform: uppercase;
+  color: #231F20;
+  margin: 0 0 8px 0;
+}
+
+.shop-card-subtitle {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #323232;
+  margin: 0 0 12px 0;
+}
+
+.shop-card-desc {
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.62;
+  color: #545A6D;
+  margin: 0 0 16px 0;
+}
+
+.shop-card-list-heading {
+  font-family: var(--label);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #231F20;
+  margin: 0 0 8px 0;
+}
+
+.shop-card-list {
+  margin: 0 0 16px 0;
+  padding-left: 18px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #545A6D;
+}
+
+.shop-card-list li + li {
+  margin-top: 5px;
+}
+
+.shop-card-for {
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.55;
+  color: #7A808B;
+  margin: 0 0 18px 0;
+}
+
+.shop-card-for strong {
+  color: #231F20;
+  font-weight: 600;
+}
+
+.shop-bundle-included {
+  margin: 0 0 20px 0;
+}
+
+.shop-bundle-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shop-bundle-item {
+  background: #FDFDFC;
+  border: 1px solid rgba(35, 31, 32, 0.14);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.shop-bundle-item-title {
+  font-family: 'ShapiroWideRegular', var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #231F20;
+}
+
+.shop-bundle-item-meta {
+  font-family: var(--label);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7A808B;
+}
+
+.shop-card-footer {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid rgba(35, 31, 32, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shop-card-price {
+  font-family: 'ShapiroWideRegular', var(--sans);
+  font-size: clamp(20px, 1.7vw, 24px);
+  font-weight: 500;
+  color: #231F20;
+  margin: 0;
+}
+
+.shop-card-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 13px 18px;
+  background: #231F20;
+  color: #FFFFFF;
+  border: 1px solid #231F20;
+  font-family: var(--label);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  transition: background-color 0.22s ease, transform 0.2s ease;
+}
+
+.shop-card-cta:hover:not(.is-pending) {
+  background: #323232;
+  transform: translateY(-1px);
+}
+
+.shop-card-cta.is-pending {
+  background: #000000;
+  color: #FFFFFF;
+  border-color: #000000;
+  cursor: default;
+}
+
+.shop-card-pending-note {
+  font-family: var(--label);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7A808B;
+  text-align: center;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. CANVA STORY TEMPLATES GRID (3-COLUMN DESKTOP, 2-COL TABLET, 1-COL MOBILE)
+   -------------------------------------------------------------------------- */
+.shop-templates-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(18px, 2vw, 26px);
+  align-items: stretch;
+}
+
+.shop-template-preview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.shop-story-slot {
+  aspect-ratio: 9 / 16;
+  background: #F1F1ED;
+  border: 1px dashed rgba(35, 31, 32, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  text-align: center;
+  font-family: var(--label);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7A808B;
+}
+
+.shop-templates-shared-note {
+  margin-top: clamp(24px, 3vw, 36px);
+  padding: 18px 22px;
+  background: #F1F1ED;
+  border-left: 2px solid #231F20;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #231F20;
+}
+
+/* --------------------------------------------------------------------------
+   4. HOW IT WORKS (2-COLUMN EDITORIAL BLOCK)
+   -------------------------------------------------------------------------- */
+.shop-how-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(24px, 3.5vw, 48px);
+}
+
+.shop-how-block {
+  background: #FDFDFC;
+  border: 1px solid rgba(35, 31, 32, 0.14);
+  padding: clamp(24px, 3vw, 36px);
+}
+
+.shop-how-heading {
+  font-family: 'ShapiroWideRegular', var(--sans);
+  font-size: clamp(16px, 1.4vw, 20px);
+  font-weight: 500;
+  text-transform: uppercase;
+  color: #231F20;
+  margin: 0 0 18px 0;
+}
+
+.shop-how-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.shop-how-steps li {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #545A6D;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(35, 31, 32, 0.08);
+}
+
+.shop-how-steps li:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.shop-step-num {
+  font-family: var(--label);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #231F20;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. FAQ ACCORDION
+   -------------------------------------------------------------------------- */
+#faq .shop-section-header {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.shop-faq-list {
+  border-top: 1px solid rgba(35, 31, 32, 0.16);
+  max-width: 860px;
+}
+
+.shop-faq-item {
+  border-bottom: 1px solid rgba(35, 31, 32, 0.16);
+}
+
+.shop-faq-trigger {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  cursor: pointer;
+  font-family: 'ShapiroWideRegular', var(--sans);
+  font-size: clamp(14px, 1.25vw, 17px);
+  font-weight: 500;
+  color: #231F20;
+}
+
+.shop-faq-trigger:focus-visible {
+  outline: 2px solid #545A6D;
+  outline-offset: 2px;
+}
+
+.shop-faq-icon {
+  font-family: var(--label);
+  font-size: 18px;
+  line-height: 1;
+  color: #231F20;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.shop-faq-item.is-open .shop-faq-icon {
+  transform: rotate(45deg);
+}
+
+.shop-faq-body {
+  padding: 0 0 20px 0;
+}
+
+.shop-faq-body p {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #545A6D;
+  margin: 0;
+}
+
+.shop-faq-services-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-family: var(--label);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #231F20;
+  border-bottom: 1px solid #231F20;
+  padding-bottom: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   6. CLOSING CTA BAND
+   -------------------------------------------------------------------------- */
+.shop-closing-cta {
+  background: #231F20;
+  color: #FFFFFF;
+  padding: clamp(48px, 6vw, 80px) 0;
+  text-align: center;
+}
+
+.shop-closing-title {
+  font-family: 'ShapiroWideRegular', var(--sans);
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 500;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin: 0 0 14px 0;
+}
+
+.shop-closing-body {
+  font-family: var(--sans);
+  font-size: clamp(13.5px, 1.1vw, 15px);
+  line-height: 1.65;
+  color: #F1F1ED;
+  max-width: 540px;
+  margin: 0 auto 28px auto;
+}
+
+.shop-closing-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  background: #FDFDFC;
+  color: #231F20;
+  font-family: var(--label);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid #FDFDFC;
+  transition: background-color 0.22s ease, transform 0.2s ease;
+}
+
+.shop-closing-btn:hover {
+  background: #F1F1ED;
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .shop-guides-grid,
+  .shop-templates-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .shop-guides-grid,
+  .shop-templates-grid,
+  .shop-how-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .shop-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

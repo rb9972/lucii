@@ -1,0 +1,170 @@
+/* ==========================================================================
+   COMING SOON PAGE STYLES - LUCCI MEDIA
+   ========================================================================== */
+
+.cs-page-main {
+  min-height: calc(100vh - 82px - 28px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(90px, 12vw, 160px) 24px clamp(100px, 14vw, 180px);
+  background-color: #FDFDFC;
+  text-align: center;
+  position: relative;
+}
+
+.cs-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 680px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.cs-preview-media {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto 32px;
+  border: 1px solid #F1F1ED;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  background-color: #F1F1ED;
+  line-height: 0;
+}
+
+.cs-preview-media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 560 / 370;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-preview-media:hover img {
+  transform: scale(1.02);
+}
+
+.cs-eyebrow {
+  margin: 0 0 24px 0;
+  font-family: var(--label), "Lekton", "Courier New", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #7A808B;
+  text-transform: uppercase !important;
+}
+
+.cs-title {
+  margin: 0 0 24px 0;
+  font-family: 'ShapiroWideRegular', 'Montserrat', sans-serif;
+  font-size: clamp(40px, 6.5vw, 76px);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  color: #231F20;
+  text-transform: uppercase !important;
+}
+
+.cs-divider {
+  width: 60px;
+  height: 1px;
+  background-color: #D3D3D3;
+  margin: 0 auto 28px;
+}
+
+.cs-desc {
+  margin: 0 0 44px 0;
+  font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(14px, 1.2vw, 16px);
+  line-height: 1.75;
+  color: #545A6D;
+  max-width: 520px;
+  text-transform: none !important;
+}
+
+.cs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.cs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  font-family: var(--label), "Lekton", "Courier New", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase !important;
+  text-decoration: none;
+  transition: all .25s var(--ease);
+}
+
+.cs-btn-primary {
+  background-color: #231F20;
+  color: #FFFFFF !important;
+  border: 1px solid #231F20;
+}
+.cs-btn-primary:hover {
+  background-color: #323232;
+  border-color: #323232;
+  transform: translateY(-2px);
+}
+
+.cs-btn-secondary {
+  background-color: transparent;
+  color: #231F20 !important;
+  border: 1px solid #C7C6C4;
+}
+.cs-btn-secondary:hover {
+  background-color: #231F20;
+  color: #FFFFFF !important;
+  border-color: #231F20;
+  transform: translateY(-2px);
+}
+
+.cs-btn .cta-arrow-icon {
+  width: 9px;
+  height: 9px;
+  stroke: currentColor;
+  transition: transform 0.25s ease;
+}
+
+.cs-btn:hover .cta-arrow-icon {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 600px) {
+  .cs-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .cs-btn {
+    width: 100%;
+  }
+}
+
+.footer-script {
+  font-family: var(--script) !important;
+  font-size: clamp(24px, 2.8vw, 36px) !important;
+  color: #323232 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1 !important;
+  margin-top: -3px !important;
+  text-transform: none !important;
+}
+
+.cs-page-main [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
